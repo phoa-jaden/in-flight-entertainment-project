@@ -1,0 +1,159 @@
+/* --- MOVIES PAGE COMPLETE STYLES --- */
+
+/* 1. Page Layout (Matches Games Page Alignment) */
+body.sub-page {
+    /* Flexbox setup for the whole page */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Horizontally centers content */
+    
+    /* CRITICAL FIX: Align to TOP, not CENTER */
+    justify-content: flex-start; 
+    
+    /* Matches the spacing of the Games page */
+    padding-top: 80px; 
+    min-height: 100vh;
+    
+    /* Background Gradient */
+    background: radial-gradient(circle at 50% 50%, #1a1b20 0%, #000000 100%);
+    margin: 0;
+}
+
+/* 2. Responsive Grid Layout */
+.movies-grid {
+    display: grid;
+    /* 4 Columns for Movie Posters */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+    
+    /* Container Width */
+    width: 90%;
+    max-width: 1100px;
+    
+    /* Positioning */
+    z-index: 10;
+    margin-top: 10px; /* Slight spacing from header */
+    padding-bottom: 60px; /* Space for scrolling at bottom */
+}
+
+/* Tablet/Mobile Response: Switch to 2 columns */
+@media (max-width: 900px) {
+    .movies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 600px;
+    }
+}
+
+/* 3. Movie Card (Poster Shape) */
+.movie-card {
+    position: relative;
+    display: block;
+    
+    /* Forces the standard Movie Poster aspect ratio (2:3) */
+    aspect-ratio: 2 / 3; 
+    
+    /* Visual Styling */
+    background: #111; /* Dark background before image loads */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden; /* Clips the image to rounded corners */
+    
+    /* Shadow & Animation */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Hover Effect: Lift Up & Glow */
+.movie-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-color: var(--accent-green); /* Highlights border green */
+    z-index: 20;
+}
+
+/* 4. The Poster Image */
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the box perfectly */
+    transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+/* Zoom & Darken on Hover */
+.movie-card:hover .movie-poster {
+    transform: scale(1.1);
+    filter: brightness(0.4); /* Darkens image so play button pops */
+}
+
+/* 5. Play Button Overlay */
+.movie-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Hidden by default */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.play-icon {
+    width: 60px; height: 60px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    color: #000;
+    font-size: 1.5rem;
+    
+    /* Flex centering for the triangle icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Animation start state */
+    transform: scale(0.5);
+    box-shadow: 0 0 25px rgba(74, 222, 128, 0.6);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reveal Play Button on Hover */
+.movie-card:hover .movie-overlay { opacity: 1; }
+.movie-card:hover .play-icon { transform: scale(1); }
+
+/* 6. Badges (HD, Rating) */
+.badge-hd {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: #f59e0b; /* Golden Yellow */
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 5;
+}
+
+.badge-rating {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    
+    display: flex; 
+    align-items: center; 
+    gap: 5px;
+    z-index: 5;
+}
+
+.badge-rating i { 
+    color: #f59e0b; 
+    font-size: 0.7rem; 
+}

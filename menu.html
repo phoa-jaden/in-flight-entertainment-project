@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaden Airlines - Entertainment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Inline styles to make this page look like the glass overlay */
+        body.menu-page {
+            background: radial-gradient(circle at 50% 50%, #1a1b20 0%, #000000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .hub-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hub-header h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .hub-header p {
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        /* Reusing your existing menu-grid classes from style.css */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 80%;
+            max-width: 800px;
+        }
+
+        /* Large Card Buttons */
+        .hub-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .hub-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            border-color: #4ade80;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .hub-icon {
+            font-size: 4rem;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .hub-card:hover .hub-icon {
+            color: #4ade80;
+        }
+
+        .hub-card span {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        /* Back Button */
+        .close-hub {
+            position: absolute;
+            top: 40px; right: 40px;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .close-hub:hover { background: #fff; color: #000; }
+    </style>
+</head>
+<body class="menu-page">
+
+    <a href="START.html" class="close-hub">
+        <i class="fa-solid fa-xmark"></i>
+    </a>
+
+    <div class="hub-header">
+        <h2>Entertainment</h2>
+        <p>Select a category to begin</p>
+    </div>
+
+    <div class="menu-grid">
+        <a href="games.html" class="hub-card">
+            <div class="hub-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <span>Games</span>
+        </a>
+        
+        <a href="movies.html" class="hub-card">
+            <div class="hub-icon"><i class="fa-solid fa-film"></i></div>
+            <span>Movies</span>
+        </a>
+        
+        <a href="music.html" class="hub-card">
+            <div class="hub-icon"><i class="fa-solid fa-music"></i></div>
+            <span>Music</span>
+        </a>
+        
+        <a href="books.html" class="hub-card">
+            <div class="hub-icon"><i class="fa-solid fa-book-open"></i></div>
+            <span>Books</span>
+        </a>
+    </div>
+
+</body>
+</html>

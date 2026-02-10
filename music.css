@@ -1,0 +1,140 @@
+/* --- MUSIC PAGE STYLES (Fixed Scrolling) --- */
+
+/* 1. Page Layout */
+body.sub-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 80px;
+    
+    /* CRITICAL FIXES FOR SCROLLING: */
+    min-height: 100vh;
+    height: auto;        /* Allows the page to grow taller than the screen */
+    overflow-y: auto;    /* Enables vertical scrolling */
+    
+    background: radial-gradient(circle at 50% 50%, #1a1b20 0%, #000000 100%);
+    margin: 0;
+}
+
+/* 2. Grid Layout */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Columns */
+    gap: 25px;
+    width: 90%;
+    max-width: 1000px;
+    z-index: 10;
+    margin-top: 20px;
+    
+    /* Adds extra space at the bottom so the last row isn't tight to the edge */
+    padding-bottom: 100px; 
+}
+
+/* Responsive: Switch to 2 columns on tablet */
+@media (max-width: 900px) {
+    .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 600px;
+    }
+}
+
+/* 3. Music Card (Square) */
+.music-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1; 
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-decoration: none;
+}
+
+/* Hover Effect */
+.music-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: var(--accent-green);
+    box-shadow: 0 15px 30px rgba(74, 222, 128, 0.15);
+}
+
+/* 4. Album Art */
+.album-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: brightness(0.8);
+}
+
+.music-card:hover .album-art {
+    transform: scale(1.1);
+    filter: brightness(0.4);
+}
+
+/* 5. Text Info (Bottom Left) */
+.music-info {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    z-index: 5;
+    transform: translateY(10px);
+    transition: transform 0.3s ease;
+}
+
+.music-card:hover .music-info {
+    transform: translateY(0);
+}
+
+.music-info h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.music-info p {
+    color: #ccc;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* 6. Play Button Overlay */
+.play-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 50px; height: 50px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.music-card:hover .play-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- GENRE PAGE SPECIFIC OVERRIDE --- */
+/* This centers the 2 cards on music.html without affecting popmusic.html */
+
+.music-grid.genre-mode {
+    grid-template-columns: repeat(2, 1fr); /* Force 2 Columns */
+    max-width: 650px; /* Reduce width so they stay tight in the center */
+}
+
+/* Optional: Ensure they stay stacked on mobile */
+@media (max-width: 700px) {
+    .music-grid.genre-mode {
+        grid-template-columns: repeat(1, 1fr);
+        max-width: 320px;
+    }
+}

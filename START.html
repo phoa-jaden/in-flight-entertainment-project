@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaden Airlines - Main</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-info">
+            <span id="header-time">01:23</span> | 12 Mar | Singapore <i class="fa-solid fa-arrow-right"></i> Shenzhen
+        </div>
+        <div class="header-stats">
+            <span class="stat-label">Cabin Temperature <span class="stat-value">22.3°C</span></span>
+            <span class="stat-label">Cabin Humidity <span class="stat-value">13%</span></span>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <main class="map-area">
+            <div id="map"></div>
+
+            <div class="top-alerts">
+                <div class="alert-message">
+                    <div class="icon-box orange"><i class="fa-solid fa-wifi"></i></div>
+                    <span class="alert-text">Please, fasten your seatbelt!</span>
+                </div>
+                <div class="status-icons">
+                    <div class="icon-box dark"><i class="fa-solid fa-ban-smoking"></i></div>
+                    <div class="icon-box red">
+                        <img src="assets/images/seatbelt.png" alt="Seatbelt" class="seatbelt-img">
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget-group">
+                <div class="time-card">
+                    <div class="time-big" id="time-remaining">43</div>
+                    <div class="time-label">minutes remaining</div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="flight-progress"></div>
+                    </div>
+                    
+                    <div class="route-info">
+                        <div class="route-point">
+                            <div class="dot"></div>
+                            <small>from</small> <strong>Singapore</strong>
+                        </div>
+                        <div class="route-point">
+                            <div class="dot"></div>
+                            <small>to</small> <strong>Shenzhen</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="info-card header-card">
+                <div class="btn-icon"><i class="fa-regular fa-compass"></i></div>
+                <div class="btn-content">
+                    <p>Flight Dashboard</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="btn-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+                <div class="btn-content">
+                    <h4>Singapore</h4>
+                    <p>28° Steady Rain</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="btn-icon"><i class="fa-solid fa-cloud"></i></div>
+                <div class="btn-content">
+                    <h4>Shenzhen</h4>
+                    <p>18° Partly Cloudy</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="btn-icon"><i class="fa-regular fa-gem"></i></div>
+                <div class="btn-content">
+                    <h4>Class</h4>
+                    <p>Business</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="btn-icon"><i class="fa-solid fa-chair"></i></div>
+                <div class="btn-content">
+                    <h4>Seat</h4>
+                    <p>3A</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="btn-icon"><i class="fa-solid fa-tag"></i></div>
+                <div class="btn-content">
+                    <h4>Flight Number</h4>
+                    <p>JP602B</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-group">
+            <button class="control-btn" id="vol-down"><i class="fa-solid fa-volume-low"></i></button>
+            <button class="control-btn" id="vol-up"><i class="fa-solid fa-volume-high"></i></button>
+        </div>
+        <div class="footer-group">
+            <a href="menu.html" class="control-btn menu-btn" style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                <i class="fa-solid fa-bars"></i>
+            </a>
+        </div>
+    </footer>
+
+    <div id="volume-popup">
+        <div class="vol-icon"><i class="fa-solid fa-volume-high"></i></div>
+        <div class="vol-bar-container">
+            <div class="vol-fill" style="width: 100%;"></div>
+        </div>
+        <div class="vol-text">100%</div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
